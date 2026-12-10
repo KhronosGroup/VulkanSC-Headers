@@ -21,6 +21,7 @@ extern "C" {
 
 // VK_NV_external_sci_sync is a preprocessor guard. Do not pass it to API calls.
 #define VK_NV_external_sci_sync 1
+
 #define VK_NV_EXTERNAL_SCI_SYNC_SPEC_VERSION 2
 #define VK_NV_EXTERNAL_SCI_SYNC_EXTENSION_NAME "VK_NV_external_sci_sync"
 
@@ -36,6 +37,7 @@ typedef enum VkSciSyncPrimitiveTypeNV {
     VK_SCI_SYNC_PRIMITIVE_TYPE_SEMAPHORE_NV = 1,
     VK_SCI_SYNC_PRIMITIVE_TYPE_MAX_ENUM_NV = 0x7FFFFFFF
 } VkSciSyncPrimitiveTypeNV;
+
 typedef struct VkExportFenceSciSyncInfoNV {
     VkStructureType      sType;
     const void*          pNext;
@@ -94,6 +96,7 @@ typedef struct VkPhysicalDeviceExternalSciSyncFeaturesNV {
     VkBool32           sciSyncExport;
 } VkPhysicalDeviceExternalSciSyncFeaturesNV;
 
+
 typedef VkResult (VKAPI_PTR *PFN_vkGetFenceSciSyncFenceNV)(VkDevice device, const VkFenceGetSciSyncInfoNV* pGetSciSyncHandleInfo, void* pHandle);
 typedef VkResult (VKAPI_PTR *PFN_vkGetFenceSciSyncObjNV)(VkDevice device, const VkFenceGetSciSyncInfoNV* pGetSciSyncHandleInfo, void* pHandle);
 typedef VkResult (VKAPI_PTR *PFN_vkImportFenceSciSyncFenceNV)(VkDevice device, const VkImportFenceSciSyncInfoNV* pImportFenceSciSyncInfo);
@@ -103,46 +106,41 @@ typedef VkResult (VKAPI_PTR *PFN_vkGetSemaphoreSciSyncObjNV)(VkDevice device, co
 typedef VkResult (VKAPI_PTR *PFN_vkImportSemaphoreSciSyncObjNV)(VkDevice device, const VkImportSemaphoreSciSyncInfoNV* pImportSemaphoreSciSyncInfo);
 
 #ifndef VK_NO_PROTOTYPES
+
 #ifndef VK_ONLY_EXPORTED_PROTOTYPES
 VKAPI_ATTR VkResult VKAPI_CALL vkGetFenceSciSyncFenceNV(
     VkDevice                                    device,
     const VkFenceGetSciSyncInfoNV*              pGetSciSyncHandleInfo,
     void*                                       pHandle);
 #endif
-
 #ifndef VK_ONLY_EXPORTED_PROTOTYPES
 VKAPI_ATTR VkResult VKAPI_CALL vkGetFenceSciSyncObjNV(
     VkDevice                                    device,
     const VkFenceGetSciSyncInfoNV*              pGetSciSyncHandleInfo,
     void*                                       pHandle);
 #endif
-
 #ifndef VK_ONLY_EXPORTED_PROTOTYPES
 VKAPI_ATTR VkResult VKAPI_CALL vkImportFenceSciSyncFenceNV(
     VkDevice                                    device,
     const VkImportFenceSciSyncInfoNV*           pImportFenceSciSyncInfo);
 #endif
-
 #ifndef VK_ONLY_EXPORTED_PROTOTYPES
 VKAPI_ATTR VkResult VKAPI_CALL vkImportFenceSciSyncObjNV(
     VkDevice                                    device,
     const VkImportFenceSciSyncInfoNV*           pImportFenceSciSyncInfo);
 #endif
-
 #ifndef VK_ONLY_EXPORTED_PROTOTYPES
 VKAPI_ATTR VkResult VKAPI_CALL vkGetPhysicalDeviceSciSyncAttributesNV(
     VkPhysicalDevice                            physicalDevice,
     const VkSciSyncAttributesInfoNV*            pSciSyncAttributesInfo,
     NvSciSyncAttrList                           pAttributes);
 #endif
-
 #ifndef VK_ONLY_EXPORTED_PROTOTYPES
 VKAPI_ATTR VkResult VKAPI_CALL vkGetSemaphoreSciSyncObjNV(
     VkDevice                                    device,
     const VkSemaphoreGetSciSyncInfoNV*          pGetSciSyncInfo,
     void*                                       pHandle);
 #endif
-
 #ifndef VK_ONLY_EXPORTED_PROTOTYPES
 VKAPI_ATTR VkResult VKAPI_CALL vkImportSemaphoreSciSyncObjNV(
     VkDevice                                    device,
@@ -153,8 +151,10 @@ VKAPI_ATTR VkResult VKAPI_CALL vkImportSemaphoreSciSyncObjNV(
 
 // VK_NV_external_memory_sci_buf is a preprocessor guard. Do not pass it to API calls.
 #define VK_NV_external_memory_sci_buf 1
+
 #define VK_NV_EXTERNAL_MEMORY_SCI_BUF_SPEC_VERSION 2
 #define VK_NV_EXTERNAL_MEMORY_SCI_BUF_EXTENSION_NAME "VK_NV_external_memory_sci_buf"
+
 typedef struct VkExportMemorySciBufInfoNV {
     VkStructureType     sType;
     const void*         pNext;
@@ -190,18 +190,19 @@ typedef struct VkPhysicalDeviceExternalMemorySciBufFeaturesNV {
 
 typedef VkPhysicalDeviceExternalMemorySciBufFeaturesNV VkPhysicalDeviceExternalSciBufFeaturesNV;
 
+
 typedef VkResult (VKAPI_PTR *PFN_vkGetMemorySciBufNV)(VkDevice device, const VkMemoryGetSciBufInfoNV* pGetSciBufInfo, NvSciBufObj* pHandle);
 typedef VkResult (VKAPI_PTR *PFN_vkGetPhysicalDeviceExternalMemorySciBufPropertiesNV)(VkPhysicalDevice physicalDevice, VkExternalMemoryHandleTypeFlagBits handleType, NvSciBufObj handle, VkMemorySciBufPropertiesNV* pMemorySciBufProperties);
 typedef VkResult (VKAPI_PTR *PFN_vkGetPhysicalDeviceSciBufAttributesNV)(VkPhysicalDevice physicalDevice, NvSciBufAttrList pAttributes);
 
 #ifndef VK_NO_PROTOTYPES
+
 #ifndef VK_ONLY_EXPORTED_PROTOTYPES
 VKAPI_ATTR VkResult VKAPI_CALL vkGetMemorySciBufNV(
     VkDevice                                    device,
     const VkMemoryGetSciBufInfoNV*              pGetSciBufInfo,
     NvSciBufObj*                                pHandle);
 #endif
-
 #ifndef VK_ONLY_EXPORTED_PROTOTYPES
 VKAPI_ATTR VkResult VKAPI_CALL vkGetPhysicalDeviceExternalMemorySciBufPropertiesNV(
     VkPhysicalDevice                            physicalDevice,
@@ -209,7 +210,6 @@ VKAPI_ATTR VkResult VKAPI_CALL vkGetPhysicalDeviceExternalMemorySciBufProperties
     NvSciBufObj                                 handle,
     VkMemorySciBufPropertiesNV*                 pMemorySciBufProperties);
 #endif
-
 #ifndef VK_ONLY_EXPORTED_PROTOTYPES
 VKAPI_ATTR VkResult VKAPI_CALL vkGetPhysicalDeviceSciBufAttributesNV(
     VkPhysicalDevice                            physicalDevice,
@@ -220,9 +220,12 @@ VKAPI_ATTR VkResult VKAPI_CALL vkGetPhysicalDeviceSciBufAttributesNV(
 
 // VK_NV_external_sci_sync2 is a preprocessor guard. Do not pass it to API calls.
 #define VK_NV_external_sci_sync2 1
+
 VK_DEFINE_NON_DISPATCHABLE_HANDLE(VkSemaphoreSciSyncPoolNV)
+
 #define VK_NV_EXTERNAL_SCI_SYNC_2_SPEC_VERSION 1
 #define VK_NV_EXTERNAL_SCI_SYNC_2_EXTENSION_NAME "VK_NV_external_sci_sync2"
+
 typedef struct VkPhysicalDeviceExternalSciSync2FeaturesNV {
     VkStructureType    sType;
     void*              pNext;
@@ -251,9 +254,11 @@ typedef struct VkDeviceSemaphoreSciSyncPoolReservationCreateInfoNV {
     uint32_t           semaphoreSciSyncPoolRequestCount;
 } VkDeviceSemaphoreSciSyncPoolReservationCreateInfoNV;
 
+
 typedef VkResult (VKAPI_PTR *PFN_vkCreateSemaphoreSciSyncPoolNV)(VkDevice device, const VkSemaphoreSciSyncPoolCreateInfoNV* pCreateInfo, const VkAllocationCallbacks* pAllocator, VkSemaphoreSciSyncPoolNV* pSemaphorePool);
 
 #ifndef VK_NO_PROTOTYPES
+
 #ifndef VK_ONLY_EXPORTED_PROTOTYPES
 VKAPI_ATTR VkResult VKAPI_CALL vkCreateSemaphoreSciSyncPoolNV(
     VkDevice                                    device,
