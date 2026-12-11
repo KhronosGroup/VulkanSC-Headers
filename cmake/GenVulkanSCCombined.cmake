@@ -19,6 +19,7 @@ if(GEN_VULKANSC_COMBINED)
             ${CMAKE_CURRENT_BINARY_DIR}/include/vulkan/vulkan_ggp.h
             ${CMAKE_CURRENT_BINARY_DIR}/include/vulkan/vulkan_ios.h
             ${CMAKE_CURRENT_BINARY_DIR}/include/vulkan/vulkan_macos.h
+            ${CMAKE_CURRENT_BINARY_DIR}/include/vulkan/vulkan_ohos.h
             ${CMAKE_CURRENT_BINARY_DIR}/include/vulkan/vulkan_vi.h
             ${CMAKE_CURRENT_BINARY_DIR}/include/vulkan/vulkan_wayland.h
             ${CMAKE_CURRENT_BINARY_DIR}/include/vulkan/vulkan_win32.h
@@ -29,6 +30,7 @@ if(GEN_VULKANSC_COMBINED)
             ${CMAKE_CURRENT_BINARY_DIR}/include/vulkan/vulkan_metal.h
             ${CMAKE_CURRENT_BINARY_DIR}/include/vulkan/vulkan_screen.h
             ${CMAKE_CURRENT_BINARY_DIR}/include/vulkan/vulkan_sci.h
+            ${CMAKE_CURRENT_BINARY_DIR}/include/vulkan/vulkan_ubm.h
             ${CMAKE_CURRENT_BINARY_DIR}/include/vulkan/vulkan_beta.h)
 
         foreach(COMBINED_VULKAN_HEADER ${COMBINED_VULKAN_HEADERS})
@@ -38,6 +40,7 @@ if(GEN_VULKANSC_COMBINED)
                 DEPENDS ${genvk_py}
                     ${CMAKE_CURRENT_SOURCE_DIR}/registry/reg.py
                     ${CMAKE_CURRENT_SOURCE_DIR}/registry/generator.py
+                    ${CMAKE_CURRENT_SOURCE_DIR}/registry/extdependency.py
                     ${CMAKE_CURRENT_SOURCE_DIR}/registry/vk.xml
                 COMMAND Python3::Interpreter ${genvk_py} -registry ${CMAKE_CURRENT_SOURCE_DIR}/registry/vk.xml
                     -apiname vulkansc -mergeApiNames vulkan -defaultExtensions vulkansc
